@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* รีเซ็ตและตั้งค่าเริ่มต้นสำหรับหน้าจอมือถือ */
+@layer base {
+  body {
+    /* ป้องกันการกดซูมหน้าจอเข้าๆ ออกๆ แบบไม่ตั้งใจบนมือถือบางรุ่น */
+    touch-action: manipulation;
+    /* ปรับปรุงการแสดงผลฟอนต์ให้คมชัด */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ซ่อนลูกศรขึ้น-ลง ของช่องกรอกตัวเลข (Input Number) เพื่อให้ UI ดูคลีนเท่ากันทั้ง iOS และ Android */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
