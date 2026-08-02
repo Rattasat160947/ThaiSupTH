@@ -8,34 +8,17 @@ export default function Home() {
 
   const numInput = parseFloat(inputValue) || 0;
 
-  // ตั้งค่าเกณฑ์สูงสุดต่อวันตามเงื่อนไขโครงการ
-  const MAX_PRICE_PER_DAY = 333;
-  const MAX_GOV_PER_DAY = 200;
-
-  // ตัวแปรสำหรับเก็บค่าที่จะนำไปคำนวณจริง และเช็กว่าเกินเกณฑ์หรือไม่
+  // ตัวแปรสำหรับเก็บค่าที่จะนำไปคำนวณจริง
   let totalPrice = 0;
   let govShare = 0;
   let userShare = 0;
-  let isExceeded = false; // เอาไว้เปิด/ปิด กล่องแจ้งเตือน
 
   if (calcMode === 'byPrice') {
-    // โหมดปกติ: ถ้าราคาที่กรอกเกิน 333 ให้ล็อกไว้ที่ 333 บาท
-    if (numInput > MAX_PRICE_PER_DAY) {
-      totalPrice = MAX_PRICE_PER_DAY;
-      isExceeded = true;
-    } else {
-      totalPrice = numInput;
-    }
+    totalPrice = numInput;
     govShare = totalPrice * 0.6;
     userShare = totalPrice * 0.4;
   } else {
-    // โหมดสิทธิ์รัฐที่เหลือ: ถ้าสิทธิ์ที่กรอกเกิน 200 ให้ล็อกไว้ที่ 200 บาท
-    if (numInput > MAX_GOV_PER_DAY) {
-      govShare = MAX_GOV_PER_DAY;
-      isExceeded = true;
-    } else {
-      govShare = numInput;
-    }
+    govShare = numInput;
     totalPrice = (govShare * 100) / 60;
     userShare = (govShare * 40) / 60;
   }
@@ -78,24 +61,6 @@ export default function Home() {
           </button>
         </div>
 
-        {/* กล่องแจ้งเตือนเมื่อกรอกเกินโควตาต่อวัน */}
-        {isExceeded && (
-          <div className="mb-5 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-800 text-sm animate-fade-in">
-            <div className="flex items-start gap-2.5">
-              <span className="text-base mt-0.5">⚠️</span>
-              <div>
-                <p className="font-bold">เกินวงเงินสูงสุดต่อวัน!</p>
-                <p className="text-amber-700/90 text-xs mt-0.5 leading-relaxed">
-                  {calcMode === 'byPrice' 
-                    ? `โครงการจำกัดยอดใช้จ่ายสูงสุด ${MAX_PRICE_PER_DAY} บาท/วัน (รัฐช่วย 200 บาท + คุณจ่าย 133 บาท) ระบบจึงคำนวณด้วยยอดสูงสุดให้โดยอัตโนมัติ`
-                    : `โครงการจำกัดวงเงินที่รัฐช่วยสูงสุด ${MAX_GOV_PER_DAY} บาท/วัน ระบบจึงคำนวณด้วยยอดสูงสุดให้โดยอัตโนมัติ`
-                  }
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* ช่องกรอกข้อมูล */}
         <div className="mb-6">
           <label htmlFor="amount" className="block text-sm font-medium text-slate-700 mb-2">
@@ -112,9 +77,7 @@ export default function Home() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               className={`block w-full rounded-2xl border-2 px-4 py-4 text-slate-900 text-lg font-semibold focus:outline-none transition-colors ${
-                isExceeded 
-                  ? 'border-amber-300 bg-amber-50/10 focus:border-amber-500' 
-                  : calcMode === 'byPrice' ? 'border-slate-200 focus:border-blue-500' : 'border-slate-200 focus:border-emerald-500'
+                calcMode === 'byPrice' ? 'border-slate-200 focus:border-blue-500' : 'border-slate-200 focus:border-emerald-500'
               }`}
             />
             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
@@ -199,10 +162,6 @@ export default function Home() {
               </>
             )}
           </div>
-        </div>
-
-        <div className="text-center mt-6 pt-4 border-t border-slate-50 text-xs text-slate-400">
-          จำกัดเกณฑ์คำนวณตามเงื่อนไขรายวันสูงสุดของโครงการแล้ว
         </div>
 
       </div>
